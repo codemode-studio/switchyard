@@ -35,20 +35,20 @@ func versionParsing(raw: String, expected: AppVersion?) {
       "tag_name": "v0.1.1",
       "name": "Switchyard 0.1.1",
       "body": "**v0.1.1** · 1 change\n\n## Highlights\nWildcards.\n\n<details>\n<summary>Full changelog</summary>\n\n- feat(macos): wildcards\n\n</details>\n",
-      "html_url": "https://github.com/donnes/switchyard/releases/tag/v0.1.1",
+      "html_url": "https://github.com/codemode-studio/switchyard/releases/tag/v0.1.1",
       "draft": false,
       "prerelease": false,
       "assets": [
         {
           "name": "SHA256SUMS",
           "size": 93,
-          "browser_download_url": "https://github.com/donnes/switchyard/releases/download/v0.1.1/SHA256SUMS"
+          "browser_download_url": "https://github.com/codemode-studio/switchyard/releases/download/v0.1.1/SHA256SUMS"
         },
         {
           "name": "Switchyard-0.1.1-arm64.dmg",
           "size": 1799624,
           "digest": "sha256:526bc5af2528f2e2ce197f055c4a50877afb9d4f029a027c85b52ccf3be1978e",
-          "browser_download_url": "https://github.com/donnes/switchyard/releases/download/v0.1.1/Switchyard-0.1.1-arm64.dmg"
+          "browser_download_url": "https://github.com/codemode-studio/switchyard/releases/download/v0.1.1/Switchyard-0.1.1-arm64.dmg"
         }
       ]
     }
@@ -65,7 +65,7 @@ func versionParsing(raw: String, expected: AppVersion?) {
 
     // Prerelease is rejected.
     let prerelease = Data(#"""
-    {"tag_name":"v0.2.0","html_url":"https://github.com/donnes/switchyard/releases/tag/v0.2.0","draft":false,"prerelease":true,"assets":[{"name":"Switchyard-0.2.0-arm64.dmg","browser_download_url":"https://github.com/donnes/switchyard/releases/download/v0.2.0/Switchyard-0.2.0-arm64.dmg"}]}
+    {"tag_name":"v0.2.0","html_url":"https://github.com/codemode-studio/switchyard/releases/tag/v0.2.0","draft":false,"prerelease":true,"assets":[{"name":"Switchyard-0.2.0-arm64.dmg","browser_download_url":"https://github.com/codemode-studio/switchyard/releases/download/v0.2.0/Switchyard-0.2.0-arm64.dmg"}]}
     """#.utf8)
     #expect(throws: UpdateError.self) {
         try UpdateFeed.parseLatestRelease(prerelease, architecture: "arm64")
@@ -73,7 +73,7 @@ func versionParsing(raw: String, expected: AppVersion?) {
 
     // Non-HTTPS download URL is rejected.
     let insecure = Data(#"""
-    {"tag_name":"v0.2.0","html_url":"https://github.com/donnes/switchyard/releases/tag/v0.2.0","draft":false,"prerelease":false,"assets":[{"name":"Switchyard-0.2.0-arm64.dmg","browser_download_url":"http://example.com/Switchyard-0.2.0-arm64.dmg"}]}
+    {"tag_name":"v0.2.0","html_url":"https://github.com/codemode-studio/switchyard/releases/tag/v0.2.0","draft":false,"prerelease":false,"assets":[{"name":"Switchyard-0.2.0-arm64.dmg","browser_download_url":"http://example.com/Switchyard-0.2.0-arm64.dmg"}]}
     """#.utf8)
     #expect(throws: UpdateError.self) {
         try UpdateFeed.parseLatestRelease(insecure, architecture: "arm64")
