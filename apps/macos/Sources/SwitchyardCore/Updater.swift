@@ -134,8 +134,8 @@ public enum UpdateError: LocalizedError, Equatable, Sendable {
 
 /// Parses GitHub release metadata and checks SHA-256 checksums.
 public enum UpdateFeed {
-    public static let latestReleaseURL = URL(string: "https://api.github.com/repos/donnes/switchyard/releases/latest")!
-    public static let releasesPageURL = URL(string: "https://github.com/donnes/switchyard/releases")!
+    public static let latestReleaseURL = URL(string: "https://api.github.com/repos/codemode-studio/switchyard/releases/latest")!
+    public static let releasesPageURL = URL(string: "https://github.com/codemode-studio/switchyard/releases")!
 
     public static var currentArchitecture: String {
         #if arch(arm64)
