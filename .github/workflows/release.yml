@@ -31,7 +31,7 @@ concurrency:
 jobs:
   prepare:
     name: Prepare
-    runs-on: namespace-profile-donnes
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     outputs:
       version: ${{ steps.plan.outputs.version }}
       previous_tag: ${{ steps.plan.outputs.previous_tag }}
@@ -76,7 +76,7 @@ jobs:
   check:
     name: macOS
     needs: prepare
-    runs-on: namespace-profile-donnes
+    runs-on: blacksmith-6vcpu-macos-26
     defaults:
       run:
         working-directory: apps/macos
@@ -90,7 +90,7 @@ jobs:
   build:
     name: Build
     needs: [prepare, check]
-    runs-on: namespace-profile-donnes
+    runs-on: blacksmith-6vcpu-macos-26
     steps:
       - uses: actions/checkout@v4
         with:
@@ -134,7 +134,7 @@ jobs:
   publish:
     name: Publish
     needs: [prepare, build]
-    runs-on: namespace-profile-donnes
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     permissions:
       contents: write
     steps:
